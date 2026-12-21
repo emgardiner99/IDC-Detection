@@ -5,7 +5,7 @@
 **Result in one sentence:** "Trained on 4,000 patches from unseen patients, the CNN reached 86.3% accuracy and 0.921 ROC-ACU (recall) vs. the logistic-regression baseline's 0.894% trained on color features, finding 42 more cancer patches in 65s instead of 5s.
 
 **Video:** _to be updated_
-
+**Report:** https://github.com/emgardiner99/IDC-Detection/blob/main/report.pdf
 ---
 
 ## The question
