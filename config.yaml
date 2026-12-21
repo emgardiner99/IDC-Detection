@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------
+# Everything dataset-specific lives here. To reuse this pipeline on
+# another labeled image dataset, change this file only.
+# ---------------------------------------------------------------
+
+project_name: "Invasive Ductal Carcinoma (IDC) detection in breast tissue"
+
+# Folder you downloaded/unzipped from Kaggle (searched recursively for images)
+data_dir: "data/breast-histopathology-images"
+image_glob: "**/*.png"
+
+# How to read patient/group id, position and label from each filename.
+# IDC filenames look like: 10253_idx5_x1001_y1001_class0.png
+filename_regex: '^(?P<group>\d+)_idx5_x(?P<x>\d+)_y(?P<y>\d+)_class(?P<label>\d)\.png$'
+class_names: ["IDC-negative", "IDC-positive"]
+positive_class: 1          # the class we care about finding (for precision/recall)
+
+# Splits are made by GROUP (patient), so no patient is in two splits
+seed: 42
+split_fractions: {train: 0.70, val: 0.15, test: 0.15}
+
+# Subsample per split to keep training laptop-sized (keeps the natural class ratio).
+# Set to null to use every image.
+max_per_split: {train: 20000, val: 4000, test: 4000}
+
+image_size: 50             # every patch is resized to this (edge patches can be smaller)
+
+# Output folders
+cache_dir: "cache"
+fig_dir: "figures"
+results_dir: "results"
+model_dir: "models"
+
+# Training settings (chosen on the validation set)
+cnn:
+  epochs: 25
+  batch_size: 64
+  lr: 0.001
+  patience: 4
+resnet:
+  input_size: 64           # patches upsampled for the ImageNet backbone
+  head_epochs: 30
+  head_lr: 0.001
+  patience: 4

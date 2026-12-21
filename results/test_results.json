@@ -1,0 +1,165 @@
+{
+  "roles": {
+    "baseline": "baseline:color_features",
+    "network": "cnn:v2_regularized"
+  },
+  "test": {
+    "baseline:color_features": {
+      "accuracy": 0.8485,
+      "precision": 0.7391304347826086,
+      "recall": 0.711487088156723,
+      "f1": 0.7250453720508166,
+      "roc_auc": 0.8936339457688035,
+      "pr_auc": 0.7516509932864702,
+      "confusion_matrix": [
+        [
+          2595,
+          282
+        ],
+        [
+          324,
+          799
+        ]
+      ],
+      "predict_seconds": 0.9114139080047607,
+      "train_seconds": 5.403080224990845
+    },
+    "cnn:v2_regularized": {
+      "accuracy": 0.863,
+      "precision": 0.7597109304426377,
+      "recall": 0.748886910062333,
+      "f1": 0.7542600896860987,
+      "roc_auc": 0.921495163378544,
+      "pr_auc": 0.8297930769703976,
+      "confusion_matrix": [
+        [
+          2611,
+          266
+        ],
+        [
+          282,
+          841
+        ]
+      ],
+      "predict_seconds": 0.6699168682098389,
+      "train_seconds": 65.01726508140564
+    },
+    "always_negative": {
+      "accuracy": 0.71925,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.28075,
+      "confusion_matrix": [
+        [
+          2877,
+          0
+        ],
+        [
+          1123,
+          0
+        ]
+      ]
+    }
+  },
+  "validation": {
+    "baseline:raw_pixels": {
+      "accuracy": 0.71275,
+      "precision": 0.5130044843049327,
+      "recall": 0.4855687606112054,
+      "f1": 0.4989097252507632,
+      "roc_auc": 0.7077869552714002,
+      "pr_auc": 0.5048248315626311,
+      "confusion_matrix": [
+        [
+          2279,
+          543
+        ],
+        [
+          606,
+          572
+        ]
+      ],
+      "train_seconds": 27.742403745651245,
+      "n_features": 7500
+    },
+    "baseline:color_features": {
+      "accuracy": 0.84525,
+      "precision": 0.7515751575157515,
+      "recall": 0.7088285229202037,
+      "f1": 0.7295762341633901,
+      "roc_auc": 0.8941872553632086,
+      "pr_auc": 0.7468233785796196,
+      "confusion_matrix": [
+        [
+          2546,
+          276
+        ],
+        [
+          343,
+          835
+        ]
+      ],
+      "train_seconds": 5.403080224990845,
+      "n_features": 30
+    },
+    "cnn:v1_plain": {
+      "accuracy": 0.83825,
+      "precision": 0.6892373485388453,
+      "recall": 0.8208828522920204,
+      "f1": 0.7493219682293685,
+      "roc_auc": 0.9098325790929622,
+      "pr_auc": 0.7893624636932515,
+      "confusion_matrix": [
+        [
+          2386,
+          436
+        ],
+        [
+          211,
+          967
+        ]
+      ]
+    },
+    "cnn:v2_regularized": {
+      "accuracy": 0.863,
+      "precision": 0.7772887323943662,
+      "recall": 0.7495755517826825,
+      "f1": 0.7631806395851339,
+      "roc_auc": 0.9177566151954266,
+      "pr_auc": 0.8114073020220431,
+      "confusion_matrix": [
+        [
+          2569,
+          253
+        ],
+        [
+          295,
+          883
+        ]
+      ]
+    },
+    "resnet:feature_extraction": {
+      "accuracy": 0.83025,
+      "precision": 0.7596253902185224,
+      "recall": 0.6196943972835314,
+      "f1": 0.6825619448340347,
+      "roc_auc": 0.8731564628633379,
+      "pr_auc": 0.7470794428272298,
+      "confusion_matrix": [
+        [
+          2591,
+          231
+        ],
+        [
+          448,
+          730
+        ]
+      ]
+    }
+  },
+  "n_test": 4000,
+  "test_positive_share": 0.28075,
+  "test_patients": 42
+}

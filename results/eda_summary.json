@@ -1,0 +1,27 @@
+{
+  "patients": 279,
+  "patches": 277524,
+  "positive_share": 0.28388896095472826,
+  "available_per_split": {
+    "train": {
+      "neg": 142168,
+      "pos": 56000,
+      "patients": 195
+    },
+    "val": {
+      "neg": 26177,
+      "pos": 10929,
+      "patients": 42
+    },
+    "test": {
+      "neg": 30393,
+      "pos": 11857,
+      "patients": 42
+    }
+  },
+  "cached_per_split": {
+    "train": 20000,
+    "val": 4000,
+    "test": 4000
+  }
+}

@@ -1,0 +1,4 @@
+role,model,accuracy,precision,recall,f1,roc_auc,train_min
+baseline,Logistic regression (color features),0.8485,0.7391304347826086,0.711487088156723,0.7250453720508166,0.8936339457688035,0.09005133708318075
+network,CNN from scratch (augment + dropout + early stop),0.863,0.7597109304426377,0.748886910062333,0.7542600896860987,0.921495163378544,1.083621084690094
+reference,Always 'no cancer',0.71925,0.0,0.0,0.0,0.5,0.0

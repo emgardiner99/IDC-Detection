@@ -1,0 +1,93 @@
+
+=== python -m src.prepare ===
+Found 555,048 files, 277,524 duplicates removed, 0 non-matching skipped
+train: 195 patients, 198,168 patches available, 20,000 cached (28.3% positive)
+val  :  42 patients,  37,106 patches available,  4,000 cached (29.4% positive)
+test :  42 patients,  42,250 patches available,  4,000 cached (28.1% positive)
+No patient overlap between splits. Done in 26s
+
+=== python -m src.eda ===
+EDA figures written to /Users/emgardiner/Documents/Visual Studio/CSCI357/project/idc-project/figures
+{'patients': 279, 'patches': 277524, 'positive_share': 0.28388896095472826, 'available_per_split': {'train': {'neg': 142168, 'pos': 56000, 'patients': 195}, 'val': {'neg': 26177, 'pos': 10929, 'patients': 42}, 'test': {'neg': 30393, 'pos': 11857, 'patients': 42}}, 'cached_per_split': {'train': 20000, 'val': 4000, 'test': 4000}}
+
+=== python -m src.baseline ===
+/Users/emgardiner/Documents/Visual Studio/CSCI357/project/idc-project/.venv/lib/python3.15/site-packages/sklearn/linear_model/_logistic.py:685: ConvergenceWarning: lbfgs failed to converge after 500 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=500).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+raw_pixels      val acc 0.713  recall 0.486  ROC-AUC 0.708  (28s, 7500 features)
+color_features  val acc 0.845  recall 0.709  ROC-AUC 0.894  (5s, 30 features)
+Chosen baseline (best validation ROC-AUC): color_features
+
+=== python -m src.train_cnn ===
+Device: mps
+Sanity check, loss after overfitting one batch of 32: 0.0000 (should be near 0)
+
+Training v1_plain (182,802 parameters) ...
+  epoch  1  train loss 0.402 acc 0.824 | val loss 0.372 acc 0.852  (3s) *best
+  epoch  2  train loss 0.369 acc 0.840 | val loss 0.360 acc 0.853  (2s) *best
+  epoch  3  train loss 0.349 acc 0.848 | val loss 0.349 acc 0.857  (3s) *best
+  epoch  4  train loss 0.334 acc 0.855 | val loss 0.342 acc 0.857  (3s) *best
+  epoch  5  train loss 0.328 acc 0.857 | val loss 0.372 acc 0.836  (3s)
+  epoch  6  train loss 0.321 acc 0.859 | val loss 0.336 acc 0.858  (3s) *best
+  epoch  7  train loss 0.313 acc 0.863 | val loss 0.346 acc 0.851  (2s)
+  epoch  8  train loss 0.306 acc 0.865 | val loss 0.349 acc 0.855  (2s)
+  epoch  9  train loss 0.292 acc 0.872 | val loss 0.353 acc 0.850  (4s)
+  epoch 10  train loss 0.282 acc 0.878 | val loss 0.355 acc 0.849  (3s)
+  epoch 11  train loss 0.269 acc 0.883 | val loss 0.346 acc 0.858  (3s)
+  epoch 12  train loss 0.254 acc 0.891 | val loss 0.370 acc 0.838  (3s)
+v1_plain: best epoch 6, val acc 0.838, val ROC-AUC 0.910, 0.6 min
+
+Training v2_regularized (182,802 parameters) ...
+  epoch  1  train loss 0.404 acc 0.821 | val loss 0.375 acc 0.852  (6s) *best
+  epoch  2  train loss 0.367 acc 0.842 | val loss 0.353 acc 0.862  (6s) *best
+  epoch  3  train loss 0.354 acc 0.845 | val loss 0.347 acc 0.855  (6s) *best
+  epoch  4  train loss 0.340 acc 0.853 | val loss 0.356 acc 0.853  (6s)
+  epoch  5  train loss 0.336 acc 0.856 | val loss 0.374 acc 0.834  (6s)
+  epoch  6  train loss 0.332 acc 0.858 | val loss 0.352 acc 0.853  (6s)
+  epoch  7  train loss 0.325 acc 0.859 | val loss 0.330 acc 0.863  (6s) *best
+  epoch  8  train loss 0.325 acc 0.858 | val loss 0.340 acc 0.858  (6s)
+  epoch  9  train loss 0.316 acc 0.864 | val loss 0.352 acc 0.848  (6s)
+  epoch 10  train loss 0.313 acc 0.864 | val loss 0.340 acc 0.848  (6s)
+  epoch 11  train loss 0.311 acc 0.870 | val loss 0.340 acc 0.850  (6s)
+  early stop: no val improvement for 4 epochs
+v2_regularized: best epoch 7, val acc 0.863, val ROC-AUC 0.918, 1.1 min
+
+=== python -m src.train_resnet ===
+Device: mps
+  extracted train: (20000, 512)
+  extracted val: (4000, 512)
+  extracted test: (4000, 512)
+Feature extraction took 0.1 min
+  epoch  1  train loss 0.496 acc 0.783 | val loss 0.424 acc 0.816  (0s) *best
+  epoch  2  train loss 0.405 acc 0.829 | val loss 0.420 acc 0.816  (0s) *best
+  epoch  3  train loss 0.390 acc 0.837 | val loss 0.401 acc 0.829  (0s) *best
+  epoch  4  train loss 0.384 acc 0.836 | val loss 0.401 acc 0.832  (0s) *best
+  epoch  5  train loss 0.380 acc 0.840 | val loss 0.404 acc 0.825  (0s)
+  epoch  6  train loss 0.379 acc 0.838 | val loss 0.402 acc 0.830  (0s)
+  epoch  7  train loss 0.380 acc 0.840 | val loss 0.400 acc 0.828  (0s) *best
+  epoch  8  train loss 0.375 acc 0.842 | val loss 0.403 acc 0.827  (0s)
+  epoch  9  train loss 0.376 acc 0.844 | val loss 0.401 acc 0.829  (0s)
+  epoch 10  train loss 0.374 acc 0.840 | val loss 0.399 acc 0.828  (0s) *best
+  epoch 11  train loss 0.375 acc 0.841 | val loss 0.396 acc 0.830  (0s) *best
+  epoch 12  train loss 0.376 acc 0.841 | val loss 0.400 acc 0.828  (0s)
+  epoch 13  train loss 0.376 acc 0.841 | val loss 0.417 acc 0.819  (0s)
+  epoch 14  train loss 0.380 acc 0.843 | val loss 0.406 acc 0.825  (0s)
+  epoch 15  train loss 0.376 acc 0.842 | val loss 0.404 acc 0.825  (0s)
+  early stop: no val improvement for 4 epochs
+ResNet head: best epoch 11, val acc 0.830, val ROC-AUC 0.873
+
+=== python -m src.evaluate ===
+Chosen on validation -> baseline: baseline:color_features | network: cnn:v2_regularized
+     role                                             model  accuracy  precision  recall    f1  roc_auc  train_min
+ baseline              Logistic regression (color features)     0.849      0.739   0.711 0.725    0.894      0.090
+  network CNN from scratch (augment + dropout + early stop)     0.863      0.760   0.749 0.754    0.921      1.084
+reference                                Always 'no cancer'     0.719      0.000   0.000 0.000    0.500      0.000
+Test figures written to /Users/emgardiner/Documents/Visual Studio/CSCI357/project/idc-project/figures
+
+All steps finished in 3.3 min
